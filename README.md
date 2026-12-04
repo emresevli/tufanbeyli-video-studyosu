@@ -1,4 +1,5 @@
 # Tufanbeyli Video Stüdyosu
+n![Tufanbeyli Video Stüdyosu](docs/banner.png)
 
 Windows için yerel çalışan bir video üretim paneli: senaryo, seslendirme, görsel, montaj ve YouTube'a yükleme tek yerde.
 Next.js + Prisma (SQLite) panel, Electron masaüstü uygulaması olarak paketlenir. Her kurulum **boş** başlar;
@@ -77,3 +78,8 @@ npm run dist            # masaustu/dist/…Setup.exe
 
 ## Lisans
 MIT — bkz. [LICENSE](LICENSE). Müzikler ayrı lisanslıdır (CC BY 4.0).
+
+## Destek
+Tamamen ücretsiz. İşinize yaradıysa bir ⭐ yıldız bırakmanız yeterli; yorum ve önerileri okumaktan mutluluk duyarız.
+
+[![yulee.com.tr](docs/yulee.png)](https://yulee.com.tr)
