@@ -12,7 +12,7 @@ you connect your own accounts. Interface is in Turkish; content and data fetchin
 ## Kurulum
 
 ### A) Hazır kurulum (önerilen)
-1. [Releases](https://github.com/emresevli/tufanbeyli-video-studyosu/releases/latest) sayfasından **`tufanbeyli-video-studyosu-masaustu-setup-1.0.0.exe`** (Setup) dosyasını indirin.
+1. [Releases](https://github.com/emresevli/tufanbeyli-video-studyosu/releases/latest) sayfasından **`tufanbeyli-video-studyosu-masaustu-setup-1.0.2.exe`** (Setup) dosyasını indirin.
 2. Çalıştırın. Windows "Bilinmeyen yayıncı" derse **Ek bilgi → Yine de çalıştır** (uygulama imzasızdır).
 3. İlk açılışta eksik bileşenler (FFmpeg, Python + yerel ses sunucuları, Whisper) GitHub Releases'ten,
    ses modelleri Hugging Face'ten kendiliğinden iner. Yarıda kalırsa kaldığı yerden devam eder.
