@@ -462,7 +462,8 @@ export async function setYoutubeThumbnail(accountKey: string, videoId: string, t
  * HMAC-SHA256 data/yayin-izni.anahtar) yuklenir ve one alinir. Izin, kalite-kapisi --yayin GECTI'ginde yazilir.
  * Butun yukleme yollari (uzun, Shorts, betik, otomatik) buradan gectigi icin hicbiri izni atlayamaz.
  */
-const YAYIN_IZNI_KANALLARI = new Set(["kanal-8f76cf80", "kanal-895a2907", "kanal-65be347a"]);
+// Açık sürümde boş: imzalı yayın izni yalnız kalite kapısı betiklerini kuran kendi kanallarınız için açılır (kanal kimliklerini buraya ekleyin).
+const YAYIN_IZNI_KANALLARI = new Set<string>();
 const YAYIN_IZNI_PARK = Date.parse("2026-12-30T00:00:00.000Z");
 type YayinIzni = { sha1: string; boyut: number; verildi: string; gecerlilik: string; kapiSurumu: string; denetimler: unknown[]; imza: string };
 function yayinIzniDizin(): string { return path.join(process.cwd(), "data", "yayin-izni"); }

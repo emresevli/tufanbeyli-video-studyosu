@@ -58,7 +58,9 @@ export interface VoiceStudioProfile {
 function voiceStudioError(url: string, err: unknown): Error {
   const msg = err instanceof Error ? err.message : String(err);
   if (/ECONNREFUSED|fetch failed|ENOTFOUND|connect/i.test(msg)) {
-    return new Error(`Chatterbox ses sunucusuna ulasilamadi (${url}).`);
+    return new Error(
+      `Yerel ses sunucusu (Chatterbox, ${url}) çalışmıyor. Masaüstü uygulamasında Sistem sayfasından bileşenlerin (Python + ses sunucuları) ve ses modellerinin indiğini kontrol edip sunucuyu başlatın; kaynaktan çalıştırıyorsanız KUR.cmd ile ses araçlarını kurun. Yerel ses istemiyorsanız Ayarlar'dan ElevenLabs ya da OpenAI seçin.`
+    );
   }
   return new Error(`Chatterbox hatasi: ${msg}`);
 }

@@ -28,6 +28,7 @@ type LibraryData = {
   library: VideoItem[];
   projects: VideoItem[];
   shorts: ShortsJob[];
+  shortsVar?: boolean;
 };
 
 const ACCEPT = ".mp4,.mov,.webm,.mkv,.m4v,video/*";
@@ -85,7 +86,7 @@ function ShortsForm({ v, videoRef, onDone }: { v: VideoItem; videoRef: React.Ref
         <span className="text-muted">Kanal:</span>
         {(["ka", "en", "yok"] as const).map((k) => (
           <Button key={k} size="sm" variant={kanal === k ? "default" : "outline"} onClick={() => setKanal(k)}>
-            {k === "ka" ? "Kırılma Anı" : k === "en" ? "Emre Tufanbeyli EN" : "Yerelde tut"}
+            {k === "ka" ? "Türkçe kanal" : k === "en" ? "İngilizce kanal" : "Yerelde tut"}
           </Button>
         ))}
       </div>
@@ -109,7 +110,7 @@ function ShortsForm({ v, videoRef, onDone }: { v: VideoItem; videoRef: React.Ref
       </div>
       <p className="text-[12px] text-muted">
         Aralığı boş bırakırsan konuşmadan en güçlü 20-55 sn'lik bölüm (rakam, isim, soru ile açılan) kendiliğinden seçilir. Elle seçimde 12-59 sn.
-        Videonun dili kanalın diliyle aynı olmalı (Kırılma Anı Türkçe, EN İngilizce); altyazı ve bant o dilde çıkar.
+        Videonun dili kanalın diliyle aynı olmalı; altyazı ve bant o dilde çıkar.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-muted">Üst bant:</span>
@@ -135,7 +136,7 @@ function ShortsForm({ v, videoRef, onDone }: { v: VideoItem; videoRef: React.Ref
   );
 }
 
-function VideoRow({ v, onQueued }: { v: VideoItem; onQueued: () => void }) {
+function VideoRow({ v, onQueued, shortsVar }: { v: VideoItem; onQueued: () => void; shortsVar?: boolean }) {
   const [open, setOpen] = React.useState<"none" | "preview" | "shorts">("none");
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
@@ -152,9 +153,11 @@ function VideoRow({ v, onQueued }: { v: VideoItem; onQueued: () => void }) {
           {formatBytes(v.size)} · {formatDate(v.modifiedAt)}
         </div>
       </button>
-      <Button size="sm" variant={open === "shorts" ? "default" : "outline"} onClick={() => setOpen(open === "shorts" ? "preview" : "shorts")}>
-        <Clapperboard className="h-4 w-4" /> Shorts yap
-      </Button>
+      {shortsVar && (
+        <Button size="sm" variant={open === "shorts" ? "default" : "outline"} onClick={() => setOpen(open === "shorts" ? "preview" : "shorts")}>
+          <Clapperboard className="h-4 w-4" /> Shorts yap
+        </Button>
+      )}
       <a className="inline-flex" href={mediaDownloadUrl(v.path)} download>
         <Button size="sm" variant="outline"><Download className="h-4 w-4" /> İndir</Button>
       </a>
@@ -248,7 +251,7 @@ export default function VideoLibraryPage() {
     <div>
       <PageHeader
         title="Video Kütüphanesi"
-        description="Video içe ve dışa aktar, videodan Shorts çıkar. VIDEO-GELEN klasörüne bıraktığın her video birkaç dakika içinde buraya kendiliğinden gelir."
+        description="Video içe ve dışa aktar, videodan Shorts çıkar. Uygulama klasöründeki data/video-gelen klasörüne bıraktığın her video birkaç dakika içinde buraya kendiliğinden gelir."
         actions={
           <>
             <Button variant="outline" onClick={() => void load()} disabled={loading}>
@@ -309,7 +312,7 @@ export default function VideoLibraryPage() {
 
       <h2 className="mb-2 text-[15px] font-semibold">İçe aktarılan videolar</h2>
       <Card className="mb-6 px-4 py-1">
-        {data?.library.length ? data.library.map((v) => <VideoRow key={v.path} v={v} onQueued={reload} />) : (
+        {data?.library.length ? data.library.map((v) => <VideoRow key={v.path} v={v} onQueued={reload} shortsVar={data?.shortsVar} />) : (
           <p className="py-4 text-[13px] text-muted">Henüz video yok. Yükle ya da gelen kutusu klasörüne bırak.</p>
         )}
       </Card>
@@ -318,7 +321,7 @@ export default function VideoLibraryPage() {
         <>
           <h2 className="mb-2 text-[15px] font-semibold">Stüdyoda hazırlanan videolar</h2>
           <Card className="px-4 py-1">
-            {data.projects.map((v) => <VideoRow key={v.path} v={v} onQueued={reload} />)}
+            {data.projects.map((v) => <VideoRow key={v.path} v={v} onQueued={reload} shortsVar={data?.shortsVar} />)}
           </Card>
         </>
       )}

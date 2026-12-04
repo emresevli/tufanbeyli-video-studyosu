@@ -572,7 +572,8 @@ async function renderShort(project: { id: string; slug: string }, spec: ShortSpe
   const assPath = path.join(work, "overlay.ass");
   fs.writeFileSync(assPath, ass, "utf8");
   const esc = (p: string) => p.replace(/\\/g, "/").replace(":", "\\:");
-  const fontsDir = path.join(process.cwd(), "brand", "fonts");
+  const markaFont = path.join(process.cwd(), "brand", "fonts");
+  const fontsDir = fs.existsSync(markaFont) ? markaFont : path.join(process.cwd(), "fonts");
 
   // 4) Montaj: ses basta dengelenir, muzik kisik + konusmada ducking
   // Muzik yolu yalniz music/ klasorunun icinde olabilir.
@@ -677,9 +678,10 @@ async function uploadOneShort(projectId: string, slug: string, opts: UploadOpts,
   const { createHash } = await import("node:crypto");
   const parmak = createHash("sha1").update(fs.readFileSync(file)).digest("hex");
   // ayni dosya (bayt bayt) kalite-kapisi --yayin'dan GECTIYSE kayit data/kapi-gecen/<sha1>.json; yoksa kapi burada kosulur
-  if (!fs.existsSync(path.join(process.cwd(), "data", "kapi-gecen", `${parmak}.json`))) {
+  const betik = path.join(process.cwd(), "scripts", "hareket", "kalite-kapisi.cjs");
+  // Açık sürüm: kalite kapısı betiği pakette yoksa bu adım atlanır.
+  if (fs.existsSync(betik) && !fs.existsSync(path.join(process.cwd(), "data", "kapi-gecen", `${parmak}.json`))) {
     const { spawn } = await import("node:child_process");
-    const betik = path.join(process.cwd(), "scripts", "hareket", "kalite-kapisi.cjs");
     const sonuc = await new Promise<{ kod: number; cikti: string }>((resolve) => {
       const c = spawn(process.execPath, [betik, "--yayin", file], { windowsHide: true });
       let cikti = "";

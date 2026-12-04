@@ -59,7 +59,9 @@ function listProjectFinals(): VideoItem[] {
 const SHORTS_DIR = path.join(PROJECTS_ROOT, "_kutuphane", "shorts");
 const QUEUE_DIR = path.join(APP_ROOT, "data", "kuyruk");
 // "yok" (Emre 04.11): kanalsız, yalnız dosya; kapanış kartı yok, rutinler yüklemez, dil istek.dil
-const SHORTS_CHANNELS = { ka: { id: "kanal-8f76cf80", label: "Kırılma Anı" }, en: { id: "kanal-895a2907", label: "Emre Tufanbeyli EN" }, yok: { id: null, label: "Yerelde tut" } } as const;
+const SHORTS_CHANNELS = { ka: { id: null, label: "Türkçe kanal" }, en: { id: null, label: "İngilizce kanal" }, yok: { id: null, label: "Yerelde tut" } } as const;
+// Açık sürüm: "Shorts yap" otomasyonu kanala özel betiklere dayanır; betik pakette yoksa özellik kapalıdır.
+const shortsVar = () => fs.existsSync(path.join(APP_ROOT, "scripts", "kutuphane-shorts.cjs")) && fs.existsSync(path.join(APP_ROOT, "scripts", "kuyruk", "ekle.cjs"));
 type ShortsChannel = keyof typeof SHORTS_CHANNELS;
 type ShortsJob = {
   id: string; video: string; kanal: ShortsChannel; kanalAd: string; createdAt: string;
@@ -120,7 +122,7 @@ function listShorts(): ShortsJob[] {
 function createShortsJob(body: { path?: string; kanal?: string; dil?: string; bas?: unknown; bit?: unknown; bant?: unknown; not?: unknown; sablon?: unknown }) {
   const src = relocateStoredProjectFile(body.path);
   if (!src || !isInsideProjectsRoot(fs.realpathSync(src)) || !VIDEO_EXT.has(path.extname(src).toLowerCase())) throw new HttpError(400, "Video bulunamadı");
-  if (body.kanal !== "ka" && body.kanal !== "en" && body.kanal !== "yok") throw new HttpError(400, "Kanal seç: Kırılma Anı, EN ya da kanalsız");
+  if (body.kanal !== "ka" && body.kanal !== "en" && body.kanal !== "yok") throw new HttpError(400, "Kanal seç: Türkçe, İngilizce ya da kanalsız");
   const kanal: ShortsChannel = body.kanal;
   const dil = kanal === "en" ? "en" : kanal === "ka" ? "tr" : body.dil === "en" ? "en" : "tr";
   const num = (v: unknown) => (v === "" || v === null || v === undefined ? undefined : Number(v));
@@ -180,6 +182,7 @@ export async function GET() {
       library: listLibrary().sort(byDate),
       projects: listProjectFinals().sort(byDate),
       shorts: listShorts().sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+      shortsVar: shortsVar(),
     };
   });
 }
@@ -193,6 +196,7 @@ export async function POST(request: Request) {
     if ((request.headers.get("content-type") || "").includes("application/json")) {
       const body = (await request.json()) as { action?: string; path?: string; kanal?: string; bas?: unknown; bit?: unknown; bant?: unknown; not?: unknown; sablon?: unknown };
       if (body.action === "shorts") {
+        if (!shortsVar()) throw new HttpError(501, "Kütüphaneden otomatik Shorts bu sürümde yok. Shorts'u video projesinin Shorts adımından üretebilirsiniz.");
         const { id, tmp } = createShortsJob(body);
         try {
           await run(process.execPath, [path.join(APP_ROOT, "scripts", "kuyruk", "ekle.cjs"), tmp], { cwd: APP_ROOT, timeout: 30000 });

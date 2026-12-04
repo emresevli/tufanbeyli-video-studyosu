@@ -10,6 +10,8 @@ import { spawnSync } from "node:child_process";
  * Acil atlama: <proje>/output/elestirmen/kapi-atla.txt (icinde sebep; yalniz Emre isterse).
  */
 export function publishGateIssues(videoPath: string): string[] {
+  // Açık sürüm: eleştirmen/kalite kapısı betikleri (kanala özel) pakette yoksa kapı devre dışıdır.
+  if (!fs.existsSync(path.join(process.cwd(), "scripts", "hareket", "elestirmen.cjs"))) return [];
   const dir = path.join(path.dirname(videoPath), "elestirmen");
   const atla = path.join(dir, "kapi-atla.txt");
   if (fs.existsSync(atla) && fs.readFileSync(atla, "utf8").trim()) return [];

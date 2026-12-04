@@ -1,7 +1,7 @@
 {
   "name": "tufanbeyli-video-studyosu-masaustu",
   "productName": "Tufanbeyli Video Stüdyosu",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Tufanbeyli Video Stüdyosu masaüstü uygulaması (Electron): paneli, ses sunucularını ve pencereyi yönetir",
   "author": "Emre Tufanbeyli",

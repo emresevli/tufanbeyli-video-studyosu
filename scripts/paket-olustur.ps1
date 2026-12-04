@@ -142,9 +142,10 @@ $Plan = @(
   @{ Kaynak = 'brand\app-logo'; XD = @(); XF = @() }
   @{ Kaynak = 'public'; XD = @(); XF = @() }
   @{ Kaynak = 'varsayilan-veri'; XD = @(); XF = @() }
+  @{ Kaynak = 'scripts\bilgi'; XD = @(); XF = @() }
 )
 if (-not $MuzikHaric) { $Plan += @{ Kaynak = 'music'; XD = @(); XF = @() } }
-$Tekil = @('package.json', 'package-lock.json', 'next.config.ts', '.env.example', 'scripts\ensure-env.cjs', 'scripts\panel-info.cjs')
+$Tekil = @('package.json', 'package-lock.json', 'next.config.ts', '.env.example', 'scripts\ensure-env.cjs', 'scripts\panel-info.cjs', 'scripts\video-gelen.cjs')
 
 if (-not (Test-Path -LiteralPath (Join-Path $App '.next\BUILD_ID'))) { throw '.next\BUILD_ID yok: önce panel derlenmeli (next build, ana oturum).' }
 $buildId = (Get-Content -LiteralPath (Join-Path $App '.next\BUILD_ID') -Raw).Trim()
@@ -183,7 +184,7 @@ if (-not $YalnizTara) {
       Copy-Item -LiteralPath (Join-Path $App $f) -Destination $d -Force
     }
     # scripts: yalnız gerekenler (eski kopyadan kalanları sil)
-    Get-ChildItem -LiteralPath (Join-Path $Hedef 'scripts') -File | Where-Object { $_.Name -notin @('ensure-env.cjs', 'panel-info.cjs') } | Remove-Item -Force
+    Get-ChildItem -LiteralPath (Join-Path $Hedef 'scripts') -File | Where-Object { $_.Name -notin @('ensure-env.cjs', 'panel-info.cjs', 'video-gelen.cjs') } | Remove-Item -Force
     New-Item -ItemType Directory -Path (Join-Path $Hedef 'kurulum') -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $Masaustu 'kurulum\ses-araclari-kur.ps1') -Destination (Join-Path $Hedef 'kurulum\ses-araclari-kur.ps1') -Force
     & robocopy $Ayna (Join-Path $Hedef 'araclar-ekleri') /MIR /NFL /NDL /NJH /NJS /NP /R:1 /W:1 | Out-Null
