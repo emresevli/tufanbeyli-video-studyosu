@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Tufanbeyli Video Stüdyosu</title>
+  <!-- Küçük işaret (20-40 px, v3): daha büyük güneş, iki kalın ufuk çizgisi, büyük oynat üçgeni. -->
+  <defs>
+    <linearGradient id="tvs3s-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="tvs3s-sun" x1="0" y1="56" x2="0" y2="456" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.45" stop-color="#fbbf24"/>
+      <stop offset="0.75" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <mask id="tvs3s-cut">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect x="0" y="330" width="512" height="26" fill="#000"/>
+      <rect x="0" y="392" width="512" height="34" fill="#000"/>
+      <path d="M212 150 L212 296 L336 223 Z" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/>
+    </mask>
+    <clipPath id="tvs3s-tile"><rect width="512" height="512" rx="110"/></clipPath>
+  </defs>
+  <g clip-path="url(#tvs3s-tile)">
+    <rect width="512" height="512" fill="url(#tvs3s-bg)"/>
+    <circle cx="256" cy="256" r="200" fill="url(#tvs3s-sun)" mask="url(#tvs3s-cut)"/>
+  </g>
+</svg>

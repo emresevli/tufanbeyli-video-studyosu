@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Tufanbeyli Video Stüdyosu</title>
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-app-region:drag}
+  body{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:#fff;
+    background:radial-gradient(120% 140% at 0% 0%,#312e81 0%,#1e1b4b 38%,#0f172a 70%),#0f172a;position:relative}
+  .glow{position:absolute;right:-90px;bottom:-120px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,#06b6d455 0%,#06b6d400 70%)}
+  .row{position:absolute;left:44px;top:58px;display:flex;align-items:center;gap:26px}
+  img{width:112px;height:112px;filter:drop-shadow(0 10px 24px #0008)}
+  .t1{font-size:40px;font-weight:700;letter-spacing:-.5px;line-height:1}
+  .t2{font-size:23px;color:#a5f3fc;margin-top:8px;letter-spacing:.3px}
+  .t3{font-size:12px;color:#94a3b8;margin-top:14px;letter-spacing:1.6px;text-transform:uppercase}
+  .durum{position:absolute;left:44px;right:44px;bottom:30px;font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#1e293b;overflow:hidden}
+  .bar::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-38%;
+    background:linear-gradient(90deg,#4f46e5,#06b6d4);animation:kay 1.4s ease-in-out infinite}
+  @keyframes kay{to{left:100%}}
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="row">
+    <img src="../../varliklar/mark-256.png" alt="">
+    <div><div class="t1">Tufanbeyli</div><div class="t2">Video Stüdyosu</div><div class="t3">Anlatı · Ses · Montaj · YouTube</div></div>
+  </div>
+  <div class="durum" id="durum">Başlatılıyor…</div>
+  <div class="bar"></div>
+  <script src="acilis.js"></script>
+</body>
+</html>

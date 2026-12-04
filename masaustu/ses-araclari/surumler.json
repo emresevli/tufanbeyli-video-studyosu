@@ -1,0 +1,32 @@
+{
+    "chatterbox":  {
+                       "ad":  "Chatterbox ses sunucusu",
+                       "klasor":  "chatterbox-tts-ui",
+                       "port":  3901,
+                       "depo":  "https://github.com/actepukc/chatterbox-tts-ui",
+                       "commit":  "22460fd99ceb78c309f879b93878240241a0dc9b",
+                       "python":  "3.11.16",
+                       "torch":  "2.6.0+cu126",
+                       "torchIndex":  "https://download.pytorch.org/whl/cu126",
+                       "venvGb":  5.6,
+                       "modelGb":  3,
+                       "kontrol":  "import importlib.util as u, sys, torch, torchaudio; sys.exit(0 if u.find_spec(\u0027chatterbox\u0027) else 1)",
+                       "modelKomut":  "from huggingface_hub import snapshot_download; snapshot_download(\u0027ResembleAI/chatterbox\u0027)",
+                       "paketSayisi":  137
+                   },
+    "seedvc":  {
+                   "ad":  "Seed-VC aksan düzeltme",
+                   "klasor":  "seed-vc",
+                   "port":  3902,
+                   "depo":  "https://github.com/Plachtaa/seed-vc.git",
+                   "commit":  "51383efd921027683c89e5348211d93ff12ac2a8",
+                   "python":  "3.10.21",
+                   "torch":  "2.4.0+cu124",
+                   "torchIndex":  "https://download.pytorch.org/whl/cu124",
+                   "venvGb":  5.3,
+                   "modelGb":  2.6,
+                   "kontrol":  "import torch, torchaudio, hydra, librosa, transformers, yaml",
+                   "modelKomut":  "import runpy; runpy.run_path(\"tufanbeyli_seedvc_indir.py\", run_name=\"__main__\")",
+                   "paketSayisi":  158
+               }
+}

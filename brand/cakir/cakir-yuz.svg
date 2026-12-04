@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512">
+  <defs>
+    <radialGradient id="fur" cx="100" cy="96" r="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ad875c"/><stop offset="1" stop-color="#7c5c3e"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#2b2017" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="url(#fur)">
+    <path d="M42 96 L48 38 Q49 31 55 34 L96 62 Z"/>
+    <path d="M158 96 L152 38 Q151 31 145 34 L104 62 Z"/>
+    <path d="M100 58 C146 58 170 86 172 118 C174 152 142 174 100 174 C58 174 26 152 28 118 C30 86 54 58 100 58 Z"/>
+  </g>
+  <path d="M54 74 L56 46 L78 62 Z" fill="#c99178"/>
+  <path d="M146 74 L144 46 L122 62 Z" fill="#c99178"/>
+  <g fill="#3a2a1d">
+    <path d="M97 60 L103 60 L101.5 86 L98.5 86 Z"/>
+    <path d="M86 62 L91 61 L93 82 L90 83 Z"/>
+    <path d="M114 62 L109 61 L107 82 L110 83 Z"/>
+    <path d="M74 68 L79 66 L84 84 L81 85 Z"/>
+    <path d="M126 68 L121 66 L116 84 L119 85 Z"/>
+  </g>
+  <g fill="none" stroke="#3a2a1d" stroke-width="3.4" stroke-linecap="round">
+    <path d="M30 110 Q42 108 54 113"/><path d="M31 124 Q42 122 52 126"/>
+    <path d="M170 110 Q158 108 146 113"/><path d="M169 124 Q158 122 148 126"/>
+    <path d="M90 104 Q86 112 80 120" stroke-width="2.4" opacity="0.7"/>
+    <path d="M110 104 Q114 112 120 120" stroke-width="2.4" opacity="0.7"/>
+  </g>
+  <ellipse cx="100" cy="145" rx="29" ry="19" fill="#c8a17a"/>
+  <ellipse cx="100" cy="163" rx="12" ry="6.5" fill="#f5efe6"/>
+  <g class="gozler">
+    <path d="M58 112 Q74 96 92 110 Q76 126 58 112 Z" fill="#b4c85a" stroke="#2b2017" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M142 112 Q126 96 108 110 Q124 126 142 112 Z" fill="#b4c85a" stroke="#2b2017" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="75" cy="111" rx="3.4" ry="8.5" fill="#1b1510"/>
+    <ellipse cx="125" cy="111" rx="3.4" ry="8.5" fill="#1b1510"/>
+    <circle cx="78" cy="109" r="2" fill="#fff"/><circle cx="128" cy="109" r="2" fill="#fff"/>
+    <path d="M58 109 Q74 99 92 106" fill="none" stroke="#2b2017" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M142 109 Q126 99 108 106" fill="none" stroke="#2b2017" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <path d="M93.5 134 H106.5 L100 141.5 Z" fill="#b0645a" stroke="#2b2017" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M100 141.5 V146 M100 146 Q95 151 89.5 148 M100 146 Q105 151 110.5 148" fill="none" stroke="#2b2017" stroke-width="2.2" stroke-linecap="round"/>
+  <g stroke="#f3ece2" stroke-width="1.3" stroke-linecap="round" opacity="0.8">
+    <path d="M72 143 L26 136"/><path d="M72 149 L28 154"/><path d="M128 143 L174 136"/><path d="M128 149 L172 154"/>
+  </g>
+</svg>

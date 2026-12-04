@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Ses araçlarını kur - Tufanbeyli Video Stüdyosu</title>
+<style>
+  :root{--bg:#0f172a;--card:#111c33;--line:#1e293b;--text:#e2e8f0;--mut:#94a3b8;--pri:#4f46e5;--acc:#06b6d4}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  header img{width:40px;height:40px}
+  h1{font-size:18px;margin:0}
+  header p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+  main{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px 20px;flex:1;min-height:0}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+  label{display:flex;gap:8px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  label small{display:block;color:var(--mut);font-size:12px}
+  input{accent-color:var(--pri);margin-top:3px}
+  .sol{display:flex;flex-direction:column;gap:12px;overflow:auto}
+  .dugmeler{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;border:1px solid var(--line);background:#1e293b;color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer}
+  button.ana{background:linear-gradient(90deg,var(--pri),var(--acc));border:0;font-weight:600}
+  button:disabled{opacity:.45;cursor:default}
+  pre{margin:0;height:100%;overflow:auto;font:12px Consolas,monospace;white-space:pre-wrap;color:#cbd5e1}
+  .gunluk{display:flex;flex-direction:column;min-height:0}
+  .gunluk pre{flex:1}
+  #durum{color:var(--mut);font-size:12.5px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <img src="../../varliklar/mark-256.png" alt="">
+  <div><h1>Ses araçlarını kur</h1>
+  <p>Chatterbox (seslendirme) ve Seed-VC (aksan düzeltme) ile gereken programlar. Panel bunlar olmadan da açılır.</p></div>
+</header>
+<main>
+  <div class="sol">
+    <section>
+      <h2>Programlar (winget)</h2>
+      <label><input type="checkbox" id="ffmpeg" checked><span>FFmpeg<small>Final videoyu birleştirmek için gerekli (~100 MB)</small></span></label>
+      <label><input type="checkbox" id="chrome" checked><span>Google Chrome<small>Flow otomasyonu sistem Chrome'unu kullanır (~120 MB)</small></span></label>
+      <label><input type="checkbox" id="git" checked><span>Git<small>Ses araçlarını indirmek için (~65 MB)</small></span></label>
+      <label><input type="checkbox" id="uv" checked><span>uv<small>Python ortamları için (~20 MB)</small></span></label>
+    </section>
+    <section>
+      <h2>Ses araçları (NVIDIA gerekir)</h2>
+      <label><input type="checkbox" id="chatterbox" checked><span>Chatterbox ses sunucusu<small>Python 3.11 + PyTorch cu126, ~5.6 GB + model ~3 GB</small></span></label>
+      <label><input type="checkbox" id="seedvc" checked><span>Seed-VC aksan düzeltme<small>Python 3.10 + PyTorch cu124, ~5.3 GB + modeller ~2.6 GB</small></span></label>
+      <label><input type="checkbox" id="modeller"><span>Modelleri şimdi indir<small>Kapalıysa sunucular ilk açılışta indirir (uzun sürer)</small></span></label>
+    </section>
+    <section>
+      <div class="dugmeler">
+        <button id="kontrol">Kontrol et</button>
+        <button id="kur" class="ana">Kur</button>
+        <button id="durdur" disabled>Durdur</button>
+        <button id="gunlukAc">Günlük</button>
+      </div>
+      <div id="durum">"Kontrol et" hiçbir şey kurmaz; yalnız neyin eksik olduğunu yazar.</div>
+    </section>
+  </div>
+  <section class="gunluk"><h2>İlerleme</h2><pre id="cikti"></pre></section>
+</main>
+<script src="kurulum.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "surum": 1,
+  "etiket": "modeller-1",
+  "gruplar": [
+    "chatterbox",
+    "seedvc"
+  ],
+  "parcalar": [
+    {
+      "ad": "modeller-1.7z.001",
+      "boyut": 1992294400
+    },
+    {
+      "ad": "modeller-1.7z.002",
+      "boyut": 1992294400
+    },
+    {
+      "ad": "modeller-1.7z.003",
+      "boyut": 1836270145
+    }
+  ]
+}

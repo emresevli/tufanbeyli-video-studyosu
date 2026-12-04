@@ -1,0 +1,43 @@
+{
+  "bilesenler": [
+    {
+      "id": "ffmpeg",
+      "surum": "9.0.2-1",
+      "etiket": "bilesen-ffmpeg-9.0.2-1",
+      "aciklama": "FFmpeg 9.0.2 (ffmpeg.exe, ffprobe.exe)",
+      "parcalar": [
+        {
+          "ad": "bilesen-ffmpeg-9.0.2-1.7z.001",
+          "boyut": 119182390,
+          "sha256": "bc22137e847030ca868d59250f70869d2421ad0142ad502f6cfeac9156836173"
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "surum": "py311-cu126-1",
+      "etiket": "bilesen-python-py311-cu126-1",
+      "aciklama": "Python 3.11 + PyTorch 2.6 (CUDA 12.6) + Chatterbox + Seed-VC sunucuları",
+      "parcalar": [
+        {
+          "ad": "bilesen-python-py311-cu126-1.7z.001",
+          "boyut": 1633643125,
+          "sha256": "abb88b6f89823a855416e48f3f127bcecd5a8a523b5928af318fc01e0b89396c"
+        }
+      ]
+    },
+    {
+      "id": "whisper",
+      "surum": "fw-small-1",
+      "etiket": "bilesen-whisper-fw-small-1",
+      "aciklama": "Türkçe telaffuz denetimi: faster-whisper 1.2.1 + small modeli (CPU)",
+      "parcalar": [
+        {
+          "ad": "bilesen-whisper-fw-small-1.7z.001",
+          "boyut": 489035257,
+          "sha256": "ce99884cdd37d81b60752f762cfcdbb713fe2bc5b248ece70814b3103db397bb"
+        }
+      ]
+    }
+  ]
+}

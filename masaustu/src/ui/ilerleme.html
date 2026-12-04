@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>İndiriliyor</title>
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;padding:22px 26px;box-sizing:border-box;gap:12px}
+  h1{margin:0;font-size:17px;font-weight:650}
+  .alt{font-size:12.5px;color:#94a3b8;line-height:1.5}
+  .cubuk{height:10px;border-radius:6px;background:#1e293b;overflow:hidden}
+  .dolu{height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#06b6d4);transition:width .4s}
+  .satir{display:flex;justify-content:space-between;font-size:12.5px;color:#cbd5e1;font-variant-numeric:tabular-nums}
+  .dosya{font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hata{font-size:12.5px;color:#fca5a5;white-space:pre-wrap;max-height:120px;overflow:auto}
+  .dugmeler{margin-top:auto;display:flex;justify-content:flex-end;gap:8px}
+  button{font:inherit;font-size:13px;padding:7px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer}
+  button.ana{background:#4f46e5;border-color:#4f46e5}
+  button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+  <h1 id="baslik">Hazırlanıyor…</h1>
+  <div class="alt" id="aciklama"></div>
+  <div class="cubuk"><div class="dolu" id="dolu"></div></div>
+  <div class="satir"><span id="miktar">—</span><span id="hiz"></span></div>
+  <div class="dosya" id="dosya"></div>
+  <div class="hata" id="hata"></div>
+  <div class="dugmeler">
+    <button id="iptal">İptal</button>
+    <button id="kapat" class="ana" hidden>Kapat</button>
+  </div>
+  <script src="ilerleme.js"></script>
+</body>
+</html>

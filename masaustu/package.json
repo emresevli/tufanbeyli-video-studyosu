@@ -1,0 +1,100 @@
+{
+  "name": "tufanbeyli-video-studyosu-masaustu",
+  "productName": "Tufanbeyli Video Stüdyosu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tufanbeyli Video Stüdyosu masaüstü uygulaması (Electron): paneli, ses sunucularını ve pencereyi yönetir",
+  "author": "Emre Tufanbeyli",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "panel-hazirla": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/paket-olustur.ps1",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:dizin": "electron-builder --win dir --x64",
+    "bilesen-paketle": "node kurulum/bilesen-paketle.cjs",
+    "modeller-listesi": "node kurulum/modeller-listesi-olustur.cjs",
+    "yayinla": "node kurulum/yayinla.cjs"
+  },
+  "build": {
+    "appId": "com.tufanbeyli.videostudyosu",
+    "productName": "Tufanbeyli Video Stüdyosu",
+    "executableName": "Tufanbeyli Video Stüdyosu",
+    "copyright": "© Emre Tufanbeyli",
+    "directories": {
+      "output": "dist",
+      "buildResources": "varliklar"
+    },
+    "files": [
+      "src/**/*",
+      "varliklar/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/panel",
+        "to": "panel",
+        "filter": [
+          "**/*",
+          "!node_modules/**"
+        ]
+      },
+      {
+        "from": "build/panel/node_modules",
+        "to": "panel/node_modules",
+        "filter": [
+          "**/*",
+          "**/node_modules/**/*"
+        ]
+      },
+      {
+        "from": "build/araclar",
+        "to": ".",
+        "filter": [
+          "7za.exe",
+          "7za-LICENSE.txt"
+        ]
+      }
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": "nsis",
+      "icon": "varliklar/uygulama.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "artifactName": "Tufanbeyli Video Stüdyosu Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tufanbeyli Video Stüdyosu",
+      "uninstallDisplayName": "Tufanbeyli Video Stüdyosu",
+      "installerIcon": "varliklar/uygulama.ico",
+      "uninstallerIcon": "varliklar/uygulama.ico",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "deleteAppDataOnUninstall": false,
+      "include": "varliklar/kaldir.nsh"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "emresevli",
+        "repo": "tufanbeyli-video-studyosu",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "26.17.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

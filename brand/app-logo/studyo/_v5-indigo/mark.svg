@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="0.55" stop-color="#3730a3"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+    <radialGradient id="hi" cx="120" cy="60" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cy" cx="470" cy="480" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1e1b4b" flood-opacity="0.45"/></filter>
+    <clipPath id="tile"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)"/><rect width="512" height="512" fill="url(#cy)"/><rect width="512" height="512" fill="url(#hi)"/>
+    <g filter="url(#sh)" transform="translate(0 14)">
+      <ellipse cx="136" cy="236" rx="40" ry="52" transform="rotate(-24 136 236)" fill="url(#sun)"/>
+      <ellipse cx="210" cy="162" rx="42" ry="56" transform="rotate(-8 210 162)" fill="url(#sun)"/>
+      <ellipse cx="302" cy="162" rx="42" ry="56" transform="rotate(8 302 162)" fill="url(#sun)"/>
+      <ellipse cx="376" cy="236" rx="40" ry="52" transform="rotate(24 376 236)" fill="url(#sun)"/>
+      <path d="M256 250 C304 250 334 284 358 318 C388 360 380 418 326 422 C298 424 282 410 256 410 C230 410 214 424 186 422 C132 418 124 360 154 318 C178 284 208 250 256 250 Z" fill="url(#pad)"/>
+    </g>
+    <path d="M238 320 L238 388 L294 354 Z" fill="#4338ca" stroke="#4338ca" stroke-width="18" stroke-linejoin="round"/>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="112" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="8"/>
+</svg>

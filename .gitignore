@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+dist/
+
+# Veritabanı ve kullanıcı verisi (her kurulumda boş başlar)
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+/data/
+/projects/
+/logs/
+/output/
+chrome-profile/
+config/
+
+# Ortam ve gizli anahtarlar
+.env
+.env.local
+
+# Masaüstü derleme çıktıları
+masaustu/build/panel/
+masaustu/build/bilesenler/
+masaustu/dist/
+masaustu/node_modules/
+
+# Geçici
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+*.log

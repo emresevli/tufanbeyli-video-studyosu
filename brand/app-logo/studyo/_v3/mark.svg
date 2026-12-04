@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Tufanbeyli Video Stüdyosu</title>
+  <!-- Ana işaret (48 px ve üstü, 22.10.2026 v3): koyu lacivert karo; ufukta doğan çizgili güneş, içinde boşluk olarak oynat üçgeni.
+       Güneş: amber → mercan → indigo; karo kenarında camgöbeği ışıltı (panel teması). -->
+  <defs>
+    <linearGradient id="tvs3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+    <radialGradient id="tvs3-glow" cx="256" cy="250" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#6366f1" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tvs3-rim" cx="430" cy="470" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tvs3-sun" x1="0" y1="88" x2="0" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.38" stop-color="#fbbf24"/>
+      <stop offset="0.66" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <mask id="tvs3-cut">
+      <rect width="512" height="512" fill="#fff"/>
+      <!-- Ufuk çizgileri: aşağı indikçe kalınlaşır -->
+      <rect x="0" y="306" width="512" height="9" fill="#000"/>
+      <rect x="0" y="337" width="512" height="13" fill="#000"/>
+      <rect x="0" y="370" width="512" height="17" fill="#000"/>
+      <rect x="0" y="403" width="512" height="22" fill="#000"/>
+      <!-- Oynat üçgeni (yuvarlak köşeli) -->
+      <path d="M228 176 L228 282 L318 229 Z" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"/>
+    </mask>
+    <clipPath id="tvs3-tile"><rect width="512" height="512" rx="114"/></clipPath>
+  </defs>
+  <g clip-path="url(#tvs3-tile)">
+    <rect width="512" height="512" fill="url(#tvs3-bg)"/>
+    <rect width="512" height="512" fill="url(#tvs3-rim)"/>
+    <rect width="512" height="512" fill="url(#tvs3-glow)"/>
+    <circle cx="256" cy="256" r="168" fill="url(#tvs3-sun)" mask="url(#tvs3-cut)"/>
+  </g>
+  <rect x="5" y="5" width="502" height="502" rx="109" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="10"/>
+</svg>

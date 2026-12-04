@@ -1,0 +1,218 @@
+{
+  "surum": 1,
+  "aciklama": "Ses modelleri: ilk açılışta Hugging Face'ten iner (huggingface.co/<depo>/resolve/<rev>/<yol>), sha256 ile doğrulanır.",
+  "toplamBayt": 5820856627,
+  "gruplar": {
+    "chatterbox": 3208951924,
+    "seedvc": 2611904703
+  },
+  "dosyalar": [
+    {
+      "grup": "chatterbox",
+      "hedef": "hf",
+      "depo": "ResembleAI/chatterbox",
+      "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "yol": "ve.pt",
+      "boyut": 5698626,
+      "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+    },
+    {
+      "grup": "chatterbox",
+      "hedef": "hf",
+      "depo": "ResembleAI/chatterbox",
+      "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "yol": "t3_mtl23ls_v3.safetensors",
+      "boyut": 2143989928,
+      "sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+    },
+    {
+      "grup": "chatterbox",
+      "hedef": "hf",
+      "depo": "ResembleAI/chatterbox",
+      "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "yol": "s3gen.pt",
+      "boyut": 1057165844,
+      "sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+    },
+    {
+      "grup": "chatterbox",
+      "hedef": "hf",
+      "depo": "ResembleAI/chatterbox",
+      "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "yol": "grapheme_mtl_merged_expanded_v1.json",
+      "boyut": 69989,
+      "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+    },
+    {
+      "grup": "chatterbox",
+      "hedef": "hf",
+      "depo": "ResembleAI/chatterbox",
+      "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "yol": "conds.pt",
+      "boyut": 107374,
+      "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+    },
+    {
+      "grup": "chatterbox",
+      "hedef": "hf",
+      "depo": "ResembleAI/chatterbox",
+      "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "yol": "Cangjie5_TC.json",
+      "boyut": 1920163,
+      "sha256": "7073fd9de919443ae88e0bd2449917a65fe54898a4413ed1edcc4b67f28bce8c"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "seedvc",
+      "depo": "Plachta/Seed-VC",
+      "rev": "257283f9f41585055e8f858fba4fd044e5caed6e",
+      "yol": "v2/cfm_small.pth",
+      "boyut": 353349694,
+      "sha256": "73ae18615dc8cb01710086629973198226dedc63ebeaab0aee17863d767b3474"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "seedvc",
+      "depo": "Plachta/Seed-VC",
+      "rev": "257283f9f41585055e8f858fba4fd044e5caed6e",
+      "yol": "v2/ar_base.pth",
+      "boyut": 358846893,
+      "sha256": "42e2afabf97e5d856580af1f81a9705423b4fb21bb9475cece9925b62355cc5c"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "seedvc",
+      "depo": "Plachta/ASTRAL-quantization",
+      "rev": "4a2e9679f76eb03753adc8c503e3c23bb9c22f26",
+      "yol": "bsq32/bsq32_light.pth",
+      "boyut": 78156693,
+      "sha256": "b01d6ba14a7af57ecc02b3eb5897a7e2abdaefab06b3f218d6709dc98b0e83a3"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "seedvc",
+      "depo": "Plachta/ASTRAL-quantization",
+      "rev": "4a2e9679f76eb03753adc8c503e3c23bb9c22f26",
+      "yol": "bsq2048/bsq2048_light.pth",
+      "boyut": 78181599,
+      "sha256": "d7953115a60609c72a50bc79e88aa7248ffd4444b3912f89e8375ec1c6485fc6"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "seedvc",
+      "depo": "funasr/campplus",
+      "rev": "e4b6ede7ce16997aff4ae69fbca1f0175e2afede",
+      "yol": "campplus_cn_common.bin",
+      "boyut": 28036335,
+      "sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "facebook/hubert-large-ll60k",
+      "rev": "ff022d095678a2995f3c49bab18a96a9e553f782",
+      "yol": "config.json",
+      "boyut": 1600,
+      "sha256": "52e48f7f44bf7f1be327cc3e82368681acf0cc8c5538d757eae9e6685bfe2b16"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "facebook/hubert-large-ll60k",
+      "rev": "ff022d095678a2995f3c49bab18a96a9e553f782",
+      "yol": "preprocessor_config.json",
+      "boyut": 212,
+      "sha256": "a2254a5b58f72cd4de3632f8eee64f3f098b7c1402128d2f419e7d00ae13e335"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "facebook/hubert-large-ll60k",
+      "rev": "ff022d095678a2995f3c49bab18a96a9e553f782",
+      "yol": "pytorch_model.bin",
+      "boyut": 1261920069,
+      "sha256": "45a299050945479a68cffe2ab7a63fd08931718ba18f05a42dbb86a5164178e0"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "nvidia/bigvgan_v2_22khz_80band_256x",
+      "rev": "633ff708ed5b74903e86ff1298cf4a98e921c513",
+      "yol": "config.json",
+      "boyut": 1405,
+      "sha256": "88a1f47acf747db0b21e97a389d838566147f7a5464583ff5c8d819d870f03ee"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "nvidia/bigvgan_v2_22khz_80band_256x",
+      "rev": "633ff708ed5b74903e86ff1298cf4a98e921c513",
+      "yol": "bigvgan_generator.pt",
+      "boyut": 449228171,
+      "sha256": "e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "added_tokens.json",
+      "boyut": 34604,
+      "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "merges.txt",
+      "boyut": 493869,
+      "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "normalizer.json",
+      "boyut": 52666,
+      "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "special_tokens_map.json",
+      "boyut": 2194,
+      "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "tokenizer.json",
+      "boyut": 2480466,
+      "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "tokenizer_config.json",
+      "boyut": 282683,
+      "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+    },
+    {
+      "grup": "seedvc",
+      "hedef": "hf",
+      "depo": "openai/whisper-small",
+      "rev": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "yol": "vocab.json",
+      "boyut": 835550,
+      "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+    }
+  ]
+}

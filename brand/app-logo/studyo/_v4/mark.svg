@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Tufanbeyli Video Stüdyosu</title>
+  <!-- Ana işaret (48 px ve üstü, 22.10.2026 v4): indigo → camgöbeği karo (panel teması), arkada altın gün doğumu diski,
+       önde yuvarlatılmış beyaz oynat üçgeni. Eski v3 _v3/ klasöründe. -->
+  <defs>
+    <linearGradient id="tvs4-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="0.55" stop-color="#3730a3"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="tvs4-hi" cx="120" cy="60" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tvs4-cy" cx="470" cy="480" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tvs4-sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="tvs4-play" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <filter id="tvs4-sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1e1b4b" flood-opacity="0.45"/>
+    </filter>
+    <clipPath id="tvs4-tile"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#tvs4-tile)">
+    <rect width="512" height="512" fill="url(#tvs4-bg)"/>
+    <rect width="512" height="512" fill="url(#tvs4-cy)"/>
+    <rect width="512" height="512" fill="url(#tvs4-hi)"/>
+    <circle cx="190" cy="196" r="112" fill="url(#tvs4-sun)"/>
+    <path d="M214 168 L214 358 L374 263 Z" fill="url(#tvs4-play)" stroke="url(#tvs4-play)" stroke-width="44" stroke-linejoin="round" filter="url(#tvs4-sh)"/>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="112" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="8"/>
+</svg>

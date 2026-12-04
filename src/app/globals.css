@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+@source "../**/*.{ts,tsx}";
+
+/* Karanlik mod: <html data-theme="dark"> (ust cubuktaki dugme; ilk acilista sistem temasi). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Tufanbeyli Video Stüdyosu — "Stüdyo" teması v5 (24.10.2026).
+  Sade: nötr zinc yüzeyler, tek vurgu deniz yeşili (teal), altın yalnız logo/Çakır. Gradyan, ızgara ve parıltı yok.
+  Eski indigo teması: _yedek/tema-v4-20261024/globals.css. Sınıf adları (hero-panel, icon-tile-*, rail-*, brand-cta …)
+  bileşenler kullandığı için duruyor; görünümleri burada sadeleşti.
+*/
+@theme {
+  --color-background: #f6f6f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #fafafa;
+  --color-surface-3: #f2f2f3;
+  --color-surface-4: #e8e8eb;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d0d0d6;
+
+  --color-foreground: #18181b;
+  --color-muted: #52525b;
+  --color-muted-2: #8b8b94;
+
+  --color-primary: #0f766e;
+  --color-primary-strong: #115e59;
+  --color-primary-soft: #e8f3f1;
+  --color-primary-ring: #0f766e33;
+
+  --color-accent: #d97706;
+  --color-accent-soft: #fdf4e3;
+
+  --color-chart-1: #0f766e;
+  --color-chart-2: #d97706;
+  --color-chart-3: #a1a1aa;
+  --color-chart-4: #0891b2;
+  --color-chart-5: #dc2626;
+
+  --color-success: #15803d;
+  --color-success-soft: #eaf6ee;
+  --color-warning: #a16207;
+  --color-warning-soft: #fcf6e3;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdf0f0;
+  --color-info: #0369a1;
+  --color-info-soft: #e9f4fb;
+
+  --radius-xl: 14px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, "Cascadia Code", monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.006em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+
+::selection {
+  background: #b9e3dd;
+  color: #18181b;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d0d0d6 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d0d0d6;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="radio"],
+  [role="tab"] {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease,
+      box-shadow 150ms ease,
+      opacity 120ms ease;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 4px var(--color-primary-ring);
+}
+
+/* --- Gölgeler: neredeyse yok; ayrımı kenarlık yapar --- */
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+.card-shadow-hover {
+  box-shadow: 0 4px 14px -6px rgba(24, 24, 27, 0.12);
+}
+.card-lift {
+  transition:
+    box-shadow 150ms ease,
+    border-color 150ms ease;
+}
+.card-lift:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 4px 14px -6px rgba(24, 24, 27, 0.12);
+}
+.elevated {
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.05),
+    0 16px 40px -20px rgba(24, 24, 27, 0.25);
+}
+.shadow-raise,
+.hairline-top {
+  box-shadow: none;
+}
+
+/* --- Marka: düz renk --- */
+.brand-mark {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+.brand-cta,
+.brand-gradient {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+}
+.brand-cta:hover,
+.brand-gradient:hover {
+  background: var(--color-primary-strong);
+}
+.gradient-text {
+  color: var(--color-foreground);
+}
+
+/* --- İkon kareleri: yumuşak düz zemin --- */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.icon-tile-primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.icon-tile-solid {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+.icon-tile-sky {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+.icon-tile-success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.icon-tile-warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.icon-tile-danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.icon-tile-neutral {
+  background: var(--color-surface-3);
+  color: var(--color-muted);
+}
+
+.surface-glass {
+  background: var(--color-surface);
+}
+
+/* --- Kabuk --- */
+.rail-surface {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+.rail-item {
+  color: var(--color-muted);
+}
+.rail-item:hover {
+  color: var(--color-foreground);
+  background: var(--color-surface-3);
+}
+a.icon-tile-neutral:hover,
+.group:hover .icon-tile-neutral,
+.rail-item:hover .icon-tile-neutral {
+  background: var(--color-surface-4);
+  color: var(--color-foreground);
+}
+.rail-item-active,
+.rail-item-active:hover {
+  color: var(--color-foreground);
+  background: var(--color-surface-3);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+.rail-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+.rail-label {
+  color: var(--color-muted-2);
+}
+.rail-divider {
+  border-color: var(--color-border);
+}
+.topbar-glass {
+  /* 04.11 hız: bulanıklık her kaydırmada yeniden boyatıyordu; düz zemin */
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-2);
+}
+
+/* Zemin süsü kaldırıldı (panel-atmosphere hâlâ bu sınıfı çiziyor). */
+.atmosphere-mesh {
+  position: absolute;
+  inset: 0;
+  background: var(--color-background);
+}
+
+/* --- Sayfa başlığı / öne çıkan kart: düz yüzey --- */
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+
+/* --- Kapak görseli (anlatı kartları) --- */
+.cover-fallback {
+  background: var(--color-surface-4);
+}
+.cover-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.pulse-dot {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+/* Giriş animasyonu kapalı: sayfa doğrudan görünür. */
+.rise-in {
+  animation: none;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-3);
+  border-radius: var(--radius-sm);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+.progress-glow {
+  box-shadow: none;
+}
+
+video {
+  border-radius: var(--radius-md);
+  background: #0f1012;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.recharts-cartesian-grid line {
+  stroke: var(--color-border);
+}
+.recharts-text {
+  fill: var(--color-muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* ================= Karanlik mod =================
+   Renkler token uzerinden gelir; burada yalnizca tokenlar ve sabit renkli birkac sinif yeniden tanimlanir. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0f1012;
+  --color-surface: #17181b;
+  --color-surface-2: #1b1c20;
+  --color-surface-3: #222327;
+  --color-surface-4: #2a2b30;
+  --color-border: #27282d;
+  --color-border-strong: #3a3b42;
+
+  --color-foreground: #ececee;
+  --color-muted: #a1a1aa;
+  --color-muted-2: #71717a;
+
+  --color-primary: #0d9488;
+  --color-primary-strong: #5eead4;
+  --color-primary-soft: #12302d;
+  --color-primary-ring: #2dd4bf55;
+
+  --color-accent: #f59e0b;
+  --color-accent-soft: #2d2412;
+
+  --color-chart-1: #2dd4bf;
+  --color-chart-2: #f59e0b;
+  --color-chart-3: #71717a;
+
+  --color-success: #4ade80;
+  --color-success-soft: #13291b;
+  --color-warning: #facc15;
+  --color-warning-soft: #2b2610;
+  --color-danger: #f87171;
+  --color-danger-soft: #331618;
+  --color-info: #38bdf8;
+  --color-info-soft: #0f2533;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #134e4a;
+  color: #ececee;
+}
+html[data-theme="dark"] * {
+  scrollbar-color: #3a3b42 transparent;
+}
+html[data-theme="dark"] *::-webkit-scrollbar-thumb {
+  background: #3a3b42;
+  background-clip: padding-box;
+}
+html[data-theme="dark"] .card-shadow,
+html[data-theme="dark"] .hero-panel {
+  box-shadow: none;
+}
+html[data-theme="dark"] .card-shadow-hover,
+html[data-theme="dark"] .card-lift:hover {
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="dark"] .elevated {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 20px 48px -20px rgba(0, 0, 0, 0.8);
+}
+html[data-theme="dark"] .icon-tile-primary {
+  color: #5eead4;
+}
+html[data-theme="dark"] .rail-item-active,
+html[data-theme="dark"] .rail-item-active:hover {
+  box-shadow: inset 2px 0 0 #2dd4bf;
+}
+html[data-theme="dark"] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+}
+
+/* Çakır Tufanbeyli göz kırpması (src/components/cat-face.tsx, blink). */
+.kedi-eyes {
+  transform-box: view-box;
+  transform-origin: 100px 111px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kedi-blink .kedi-eyes {
+    animation: kedi-blink 6s ease-in-out infinite;
+  }
+}
+@keyframes kedi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}

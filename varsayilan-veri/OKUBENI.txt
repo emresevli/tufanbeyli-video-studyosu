@@ -1,0 +1,3 @@
+Yeni kurulumda kopyalanan varsayılan veriler (24.10.2026).
+telaffuz/<dil>.txt: data/telaffuz/<dil>.txt yoksa ilk okumada oraya kopyalanır (src/server/services/pronunciation-lexicon.ts).
+Güncellemek için: data/telaffuz/tr.txt ve en.txt dosyalarını buraya kopyala, sonra paketle.

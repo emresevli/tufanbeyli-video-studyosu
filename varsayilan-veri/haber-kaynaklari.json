@@ -1,0 +1,22 @@
+{
+  "aciklama": "Bilgi çekme kaynakları (RSS). Kendi kaynağını eklemek için bu dosyayı data/haber-kaynaklari.json olarak kopyalayıp düzenle; o dosya varsa bu dosyanın yerine o kullanılır.",
+  "kaynaklar": [
+    { "ad": "AA Spor", "url": "https://www.aa.com.tr/tr/rss/default?cat=spor", "dil": "tr", "kategori": "spor" },
+    { "ad": "NTV Spor", "url": "https://www.ntvspor.net/rss", "dil": "tr", "kategori": "spor" },
+    { "ad": "Fotomaç", "url": "https://www.fotomac.com.tr/rss/anasayfa.xml", "dil": "tr", "kategori": "spor" },
+    { "ad": "Hürriyet Spor", "url": "https://www.hurriyet.com.tr/rss/spor", "dil": "tr", "kategori": "spor" },
+    { "ad": "Sabah Spor", "url": "https://www.sabah.com.tr/rss/spor.xml", "dil": "tr", "kategori": "spor" },
+    { "ad": "Habertürk Spor", "url": "https://www.haberturk.com/rss/spor.xml", "dil": "tr", "kategori": "spor" },
+    { "ad": "AA Gündem", "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel", "dil": "tr", "kategori": "genel" },
+    { "ad": "TRT Haber", "url": "https://www.trthaber.com/manset_articles.rss", "dil": "tr", "kategori": "genel" },
+    { "ad": "AA Bilim-Teknoloji", "url": "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji", "dil": "tr", "kategori": "teknoloji" },
+
+    { "ad": "BBC Sport Football", "url": "https://feeds.bbci.co.uk/sport/football/rss.xml", "dil": "en", "kategori": "spor" },
+    { "ad": "ESPN Soccer", "url": "https://www.espn.com/espn/rss/soccer/news", "dil": "en", "kategori": "spor" },
+    { "ad": "BBC News World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "dil": "en", "kategori": "genel" },
+    { "ad": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "dil": "en", "kategori": "teknoloji" },
+    { "ad": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "dil": "en", "kategori": "teknoloji" },
+    { "ad": "Screen Rant", "url": "https://screenrant.com/feed/", "dil": "en", "kategori": "dizi-film" },
+    { "ad": "Collider", "url": "https://collider.com/feed/", "dil": "en", "kategori": "dizi-film" }
+  ]
+}

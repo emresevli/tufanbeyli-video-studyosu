@@ -1,0 +1,55 @@
+﻿Tufanbeyli Video Stüdyosu — Kurulum (Emre Tufanbeyli)
+=============================================
+
+Gereken: Windows 10/11 (64 bit), internet, ~25 GB boş disk, Google hesabı (Flow).
+Önerilen: NVIDIA ekran kartı (ses klonlama ve aksan düzeltme için).
+
+1) Zip'i kalıcı bir klasöre ÇIKARIN (sağ tık > "Tümünü ayıkla"). Kısa bir yol iyidir: C:\Tufanbeyli
+   Zip'in içinden çift tıklayarak çalıştırmayın.
+
+2) Klasördeki KUR.cmd dosyasına çift tıklayın (tek tık kurulum).
+   Eksik olanları sırayla kurar, var olanları atlar:
+   - Node.js 22+, Git, FFmpeg, Google Chrome, uv  (winget ile; ne indirdiğini ekrana yazar)
+   - Node paketleri (npm install), veritabanı, panel derlemesi (next build)
+   - Chatterbox ses sunucusu  -> araclar\chatterbox-tts-ui   (seslendirme, port 3901)
+   - Seed-VC aksan düzeltme  -> araclar\seed-vc             (port 3902, NVIDIA gerekir) + modelleri
+   - masaüstü kısayolu
+   İlk kurulum ses araçlarıyla 30-60 dakika sürebilir. Yarıda kalırsa KUR.cmd'yi yeniden çalıştırın:
+   biten adımlar atlanır, hiçbir şey silinmez.
+   Windows "Bilinmeyen yayıncı" uyarısı verirse "Ek bilgi" > "Yine de çalıştır" deyin.
+
+   Seçenekler (komut isteminde):
+     KUR.cmd -SadeceKontrol       hiçbir şey kurmaz, neyin eksik olduğunu yazar
+     KUR.cmd -EksikleriTamamla    var olan kurulumda yalnız eksikleri kurar
+     KUR.cmd -SesAraclariniAtla   yalnız paneli kurar
+     KUR.cmd -YenidenDerle        paneli yeniden derler (panel kapalıyken)
+
+3) BASLAT.cmd'ye (ya da masaüstü kısayoluna) çift tıklayın.
+   Ses sunucuları kendiliğinden açılır, panel tarayıcıda açılır: http://localhost:3333
+   Siyah pencere açık kaldıkça program çalışır. Kapatmak için pencereyi kapatın.
+
+4) İlk açılışta yönetici hesabınızı oluşturun. İstenen "kurulum kodu" BASLAT penceresinde yazar.
+
+5) Panelde sol menüden "Kurulum"u açın. Her adımda tek düğme var:
+   - Flow'u aç: programın kendi Chrome penceresinde Google hesabınızla BİR KEZ giriş yapın.
+     (Google girişi pakete konmaz; her bilgisayarda bir kez yapılır. Şifreniz programa hiç girilmez.)
+   - Otomatik kalibre et, ses sunucusu bağlantısı, kanal kurulumu (konu + görsel stil).
+   Zorunlu adımlar bitince "Hazır" yazar. OpenAI anahtarı ve YouTube bağlantısı isteğe bağlıdır.
+
+   Kısaca:
+   - Yeni anlatı: kanal, ad, tür adı (ör. Tarih) ve konuyu yazıp oluşturun.
+   - Stüdyo sekmesinde kendi senaryonuzu (## [S01] sahne işaretli) yapıştırın, sesi (Chatterbox)
+     ve görsel kaynağını (Flow - kendi promptlarım) seçip görselleri üretin.
+   - Kullanılmayan hatlar (sinema film, çizgi film, Zaman Yolcusu, bot sesi …)
+     Ayarlar > Ek özellikler altındadır; varsayılan olarak kapalıdır.
+
+Sonra ne yapacağım?
+   - Kullanım Rehberi (panelde sol menü) > "Yol haritası: ilk videodan yayına"
+   - docs\YOL-HARITASI.md : senaryo -> Flow promptları -> görseller -> ses -> render -> yayın, adım adım
+   - docs\GELISTIRICI.md  : programı geliştirmek isteyenler ve yapay zekâ kodlama ajanları için
+
+Önemli notlar
+   - Chatterbox arayüzü (araclar\chatterbox-tts-ui\run.bat) ile ses sunucusu aynı anda açılmaz (bellek yetmez).
+   - Referans sesinizi değiştirdiyseniz YENİ BİR ADLA yükleyin; aynı ad eski kayıtlı cümleleri kullanır.
+   - Programı güncellerken data\, projects\, prisma\dev.db ve chrome-profile\ klasörlerine dokunmayın.
+   - Bir şey eksikse "KUR.cmd -SadeceKontrol" ve paneldeki "Kurulum" sayfası neyin kurulmadığını gösterir.
