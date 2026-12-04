@@ -16,7 +16,6 @@ const SECTION_TITLES: Array<{ match: (path: string) => boolean; label: string }>
   { match: (p) => p.startsWith("/anlatici/sinema/"), label: "Sinema Anlatıcı" },
   { match: (p) => p.startsWith("/anlatici/"), label: "Video" },
   { match: (p) => p.startsWith("/anlatici"), label: "Videolar" },
-  { match: (p) => p.startsWith("/ativeumit"), label: "AtiveÜmit Shorts Alanı" },
   { match: (p) => p.startsWith("/ses"), label: "Ses Stüdyosu" },
   { match: (p) => p.startsWith("/spor"), label: "Maç Grafikleri" },
   { match: (p) => p.startsWith("/hakkinda"), label: "Hakkında" },

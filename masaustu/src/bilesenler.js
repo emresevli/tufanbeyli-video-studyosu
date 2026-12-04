@@ -52,11 +52,32 @@ function bilesenKlasorunuSil(klasor) {
   fs.rmSync(klasor, { recursive: true, force: true });
 }
 
+const GECERSIZ_SAHIP = /YER-TUTUCU|GITHUB-KULLANICI/i;
+
+/**
+ * Bileşen/güncelleme deposu. Paketlenmiş uygulamada electron-builder package.json'dan "build" alanını SİLER;
+ * bu yüzden önce resources/app-update.yml (electron-builder yazar), sonra package.json (geliştirme) okunur.
+ * TUFANBEYLI_GITHUB_DEPO="sahip/depo" ortam değişkeni ikisinin de önüne geçer.
+ */
 function githubDeposu() {
+  const ortam = (process.env.TUFANBEYLI_GITHUB_DEPO || "").trim();
+  if (/^[\w.-]+\/[\w.-]+$/.test(ortam)) {
+    const [owner, repo] = ortam.split("/");
+    return { owner, repo };
+  }
+  try {
+    if (process.resourcesPath) {
+      const yml = fs.readFileSync(path.join(process.resourcesPath, "app-update.yml"), "utf8");
+      const al = (k) => ((yml.match(new RegExp(`^${k}:\\s*['"]?([^'"\\r\\n]+)`, "m")) || [])[1] || "").trim();
+      if (al("provider") === "github" && al("owner") && al("repo") && !GECERSIZ_SAHIP.test(al("owner"))) return { owner: al("owner"), repo: al("repo") };
+    }
+  } catch {
+    /* geliştirmede dosya yok */
+  }
   try {
     const p = require("../package.json");
     const yayin = [].concat(p.build && p.build.publish ? p.build.publish : [])[0];
-    if (!yayin || yayin.provider !== "github" || !yayin.owner || /YER-TUTUCU|GITHUB-KULLANICI/i.test(yayin.owner)) return null;
+    if (!yayin || yayin.provider !== "github" || !yayin.owner || GECERSIZ_SAHIP.test(yayin.owner)) return null;
     return { owner: yayin.owner, repo: yayin.repo };
   } catch {
     return null;

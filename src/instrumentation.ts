@@ -44,10 +44,6 @@ export async function register(): Promise<void> {
       .then(({ startSocialScheduler }) => startSocialScheduler())
       .catch((err) => console.error("Sosyal zamanlayici baslatilamadi:", err));
 
-    // AtiveUmit Shorts: planli (gunde 2) Shorts yukleyicisi, 5 dk tick; yalniz AtiveUmit dosyalarina bakar
-    void import("@/server/services/ativeumit-yayin")
-      .then(({ startAtiveumitUploader }) => startAtiveumitUploader())
-      .catch((err) => console.error("AtiveUmit yukleyicisi baslatilamadi:", err));
 
     // Gunluk yedek (data/*.json, sozluk, baglantilar, veritabani) panel klasorunun disina
     void import("@/server/services/backup")
