@@ -3,6 +3,7 @@ import path from "node:path";
 import { prisma } from "@/server/db";
 import { encryptSecret, decryptSecret } from "@/server/lib/crypto";
 import { DEFAULT_CHROME_PROFILE_DIR, PROJECTS_ROOT } from "@/server/lib/paths";
+import { syncDesktopPath } from "@/server/lib/desktop-components";
 import { logger } from "@/server/lib/logger";
 import { FLOW_HOME_URL, modernFlowUrl } from "@/lib/flow-project-url";
 import type { AppSettings } from "@prisma/client";
@@ -83,6 +84,8 @@ function canonicalMatrixJson(): string {
 }
 
 export async function getSettings(): Promise<AppSettings> {
+  // FFmpeg ve diger araclar PATH'ten aranir: masaustu bileseni panel acildiktan sonra indiyse PATH'e eklenir
+  syncDesktopPath();
   const existing = await prisma.appSettings.findUnique({ where: { id: 1 } });
   if (!existing) {
     return prisma.appSettings.create({

@@ -134,11 +134,29 @@ class SurecYoneticisi extends EventEmitter {
     return { ...process.env, PATH: this.yolPath, ...ek };
   }
 
+  /**
+   * Bileşen yollarını data\masaustu-bilesenler.json'a yazar; panel ortam değişkeninden önce bunu okur
+   * (src/server/lib/desktop-components.ts). Neden: panel ilk açılışta bileşenler inmeden başlar, ortamı o anda donar;
+   * dosya olmadan ses sunucuları ve Whisper uygulama yeniden açılana kadar "kurulu değil" görünüyordu.
+   */
+  bilesenDosyasiniYaz() {
+    const sunucular = this.panelSunucuTanimlari();
+    const whisper = this.bilesenler ? this.bilesenler.yollar().whisper : null;
+    try {
+      const dosya = path.join(this.yol.calisma, "data", "masaustu-bilesenler.json");
+      fs.mkdirSync(path.dirname(dosya), { recursive: true });
+      const ffmpegBin = this.bilesenler ? this.bilesenler.yollar().ffmpegBin : null;
+      fs.writeFileSync(dosya, JSON.stringify({ sesSunuculari: sunucular, whisper, ffmpegBin }, null, 2), "utf8");
+    } catch (err) {
+      this.gunluk.not(`Bileşen dosyası yazılamadı: ${err.message || err}`);
+    }
+    return { sunucular, whisper };
+  }
+
   nodeOrtami(ek = {}) {
     // TUFANBEYLI_MASAUSTU: panel ses sunucularını .bat penceresi yerine konsolsuz açar (voice-servers.ts)
     // TUFANBEYLI_SES_SUNUCULARI: bileşen kurulumunda sunucuların python'u, klasörü, ortamı ve model işareti (JSON)
-    const sunucular = this.panelSunucuTanimlari();
-    const whisper = this.bilesenler ? this.bilesenler.yollar().whisper : null;
+    const { sunucular, whisper } = this.bilesenDosyasiniYaz();
     return this.ortam({
       ELECTRON_RUN_AS_NODE: "1",
       NEXT_TELEMETRY_DISABLED: "1",
@@ -356,6 +374,7 @@ class SurecYoneticisi extends EventEmitter {
   }
 
   async sesSunuculariniBaslat() {
+    this.bilesenDosyasiniYaz(); // bileşenler/modeller bu arada inmiş olabilir: açık panel yeni yolları görsün
     const notlar = [];
     for (const s of this.sunucular) {
       const neden = await this.sesSunucusunuBaslat(s);

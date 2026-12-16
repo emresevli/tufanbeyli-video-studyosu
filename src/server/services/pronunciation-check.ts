@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
+import { desktopComponentJson } from "@/server/lib/desktop-components";
 
 /**
  * Turkce telaffuz denetimi, sunucu kismi (Emre, 23.10.2026). faster-whisper "small" (CPU) ayri bir Python ortaminda:
@@ -11,7 +12,7 @@ import { execFile } from "node:child_process";
 
 export function whisperTool(): { python: string; script: string; env?: NodeJS.ProcessEnv } | null {
   // Masaüstü kurulumu (24.10.2026): whisper bileşeni → TUFANBEYLI_WHISPER = {python, script, katman}
-  const fromComponent = componentWhisper(process.env.TUFANBEYLI_WHISPER);
+  const fromComponent = componentWhisper(desktopComponentJson("whisper", "TUFANBEYLI_WHISPER"));
   if (fromComponent) return fromComponent;
   const dir = process.env.TUFANBEYLI_WHISPER_DIR || path.join(os.homedir(), "whisper-denetim");
   const python = path.join(dir, ".venv", "Scripts", "python.exe");

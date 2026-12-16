@@ -58,6 +58,26 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 DTYPE = torch.float16 if DEVICE.type == "cuda" else torch.float32
 if DEVICE.type != "cuda":
     print("UYARI: ekran karti kullanilamiyor; CPU ile cok yavas olur.", flush=True)
+
+# Seed-VC (hf_utils.py) modelleri göreli "./checkpoints" ile arar. Windows bunu çalışma klasörüyle birleştirip
+# 260 karakter sınırını aşınca (uzun kullanıcı adı) en uzun model yolu bulunamıyor, sunucu açılmıyordu.
+# Seed-VC'nin dosyasına dokunmadan aynı işi kısa, mutlak yolla yapan sürüm konur (vc_wrapper bunu çağırır).
+import hf_utils  # noqa: E402
+from huggingface_hub import hf_hub_download  # noqa: E402
+
+CHECKPOINTS = os.path.realpath(str(ROOT / "checkpoints"))
+
+
+def _load_custom_model_from_hf(repo_id, model_filename="pytorch_model.bin", config_filename=None):
+    os.makedirs(CHECKPOINTS, exist_ok=True)
+    model_path = hf_hub_download(repo_id=repo_id, filename=model_filename, cache_dir=CHECKPOINTS)
+    if config_filename is None:
+        return model_path
+    return model_path, hf_hub_download(repo_id=repo_id, filename=config_filename, cache_dir=CHECKPOINTS)
+
+
+hf_utils.load_custom_model_from_hf = _load_custom_model_from_hf
+
 cfg = DictConfig(yaml.safe_load(open("configs/v2/vc_wrapper.yaml", "r")))
 WRAPPER = instantiate(cfg)
 WRAPPER.load_checkpoints()

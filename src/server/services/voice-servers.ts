@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFile, spawn } from "node:child_process";
 import { APP_ROOT } from "@/server/lib/paths";
+import { desktopComponentJson, syncDesktopPath } from "@/server/lib/desktop-components";
 import { runPowerShell } from "@/server/lib/powershell";
 import { batRestartsItself } from "@/lib/system-monitor";
 
@@ -122,7 +123,7 @@ interface DesktopServerDef {
 }
 
 function desktopServerDefs(): Partial<Record<VoiceServerId, DesktopServerDef>> {
-  const raw = process.env.TUFANBEYLI_SES_SUNUCULARI;
+  const raw = desktopComponentJson("sesSunuculari", "TUFANBEYLI_SES_SUNUCULARI");
   if (!raw) return {};
   try {
     return JSON.parse(raw) as Partial<Record<VoiceServerId, DesktopServerDef>>;
@@ -177,6 +178,8 @@ function logFileFor(id: VoiceServerId): string {
 
 /** Konsolsuz baslatma (masaustu uygulamasi). Bu sureci uygulamanin bekcisi izlemez; kapanirsa Sistem > Yeniden baslat. */
 function startHidden(s: ServerDef, r: ResolvedServer): void {
+  // Seed-VC sesi FFmpeg ile okur (pydub): bilesendeki FFmpeg panel acildiktan sonra indiyse PATH'e eklenir
+  syncDesktopPath();
   const log = logFileFor(s.id);
   fs.mkdirSync(path.dirname(log), { recursive: true });
   const fd = fs.openSync(log, "a");

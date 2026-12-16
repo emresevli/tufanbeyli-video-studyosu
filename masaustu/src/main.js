@@ -358,6 +358,7 @@ async function bilesenleriHazirla() {
       bilesenler.hazirla((d) => gonder({ alinan: d.alinan, toplam: d.toplam, hiz: d.asama === "indiriliyor" ? d.hiz : 0, mesaj: d.mesaj, dosya: d.bilesen }), kontrol),
   });
   await surecler.pathTazele();
+  surecler.bilesenDosyasiniYaz();
   if (!hatalar.length) await surecler.sesSunuculariniBaslat();
   return hatalar;
 }
@@ -384,7 +385,14 @@ async function modelleriIndir() {
 function sesAraclariniKur() {
   if (bilesenler && bilesenler.liste.length) {
     if (bilesenler.eksikler().length) bilesenleriHazirla();
-    else balon("Ses bileşenleri hazır.");
+    else if (modeller && MODEL_GRUPLARI.some((g) => !modeller.durum()[g].hazir)) {
+      // Bileşenler hazır ama modeller inmemiş: düğme boşa gitmesin, modelleri indir (sihirbaz eski durumu gösteriyor olabilir)
+      surecler.bilesenDosyasiniYaz();
+      modelleriIndir();
+    } else {
+      surecler.bilesenDosyasiniYaz();
+      balon("Ses bileşenleri hazır.");
+    }
     return;
   }
   kurulumPenceresiAc();
