@@ -156,7 +156,7 @@ export default function VoiceStudioPage() {
           <VoiceFixTab
             voices={voices}
             onUse={async (lang, blob) => {
-              const name = `emre-${lang}-duzeltilmis-${stamp()}`;
+              const name = `ses-${lang}-duzeltilmis-${stamp()}`;
               await uploadReference(name, blob);
               await loadVoices();
               await setLanguageVoice(lang, name, languages[lang]?.settings ?? LANG_DEFAULTS[lang]);
@@ -225,7 +225,7 @@ function LanguageVoiceTab({
   async function upload(file: File) {
     setBusy("upload");
     try {
-      const name = `emre-${lang}-${stamp()}`;
+      const name = `ses-${lang}-${stamp()}`;
       await uploadReference(name, file, file.name);
       await onUploaded(name, vs);
       toast.success(`Yeni ${LANG_LABEL[lang]} sesin yüklendi (${name})`);
@@ -242,7 +242,7 @@ function LanguageVoiceTab({
       const res = await api<{ id: string }>("/api/voice/references/clean", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: current.voice, name: `emre-${lang}-temiz-${stamp()}` }),
+        body: JSON.stringify({ id: current.voice, name: `ses-${lang}-temiz-${stamp()}` }),
       });
       await onUploaded(res.id, vs);
       toast.success("Temizlendi ve bu dilin sesi yapıldı");
@@ -576,7 +576,7 @@ function VoiceFixTab({ voices, onUse }: { voices: ReferenceVoice[]; onUse: (lang
           <CardTitle className="text-[15px]">Ses düzeltme (Seed-VC)</CardTitle>
           <CardDescription>
             Telaffuzu / aksanı doğru olan bir kayıt (ör. ttsmp3.com&apos;da okutulmuş İngilizce metin ya da senin temiz okuman) + kendi ham sesin →
-            senin sesinle, doğru telaffuzlu kayıt. Çıkan kaydı tek tuşla İngilizce ya da Türkçe sesin yap. Midas&apos;taki sesini de böyle yapmıştın.
+            senin sesinle, doğru telaffuzlu kayıt. Çıkan kaydı tek tuşla İngilizce ya da Türkçe sesin yap.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -705,7 +705,7 @@ function ArchiveCard({
         <div className="flex flex-wrap items-end gap-2">
           <div className="w-[200px]">
             <Label>Ad (isteğe bağlı)</Label>
-            <Input value={name} placeholder="emre-ham" onChange={(e) => setName(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} />
+            <Input value={name} placeholder="ses-ham" onChange={(e) => setName(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} />
           </div>
           <Button size="sm" variant="secondary" loading={busy === "upload"} onClick={() => fileRef.current?.click()}>
             <FileAudio className="h-3.5 w-3.5" /> Kayıt ekle

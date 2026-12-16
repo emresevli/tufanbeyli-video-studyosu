@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     const name = String(form.get("name") || "").trim();
     const file = form.get("file");
     if (!isLoopbackHttpUrl(url)) throw new HttpError(400, "Ses sunucusu bu bilgisayarda olmalı");
-    if (!/^[A-Za-z0-9_-]{1,40}$/.test(name)) throw new HttpError(400, "Ad yalnız harf, rakam, tire (ör. emre-anlatim)");
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(name)) throw new HttpError(400, "Ad yalnız harf, rakam, tire (ör. anlatim-sesim)");
     if (!(file instanceof File)) throw new HttpError(400, "Dosya gerekli");
     if (file.size > 60 * 1024 * 1024) throw new HttpError(400, "Dosya 60 MB'tan büyük olamaz");
     const buffer = Buffer.from(await file.arrayBuffer());

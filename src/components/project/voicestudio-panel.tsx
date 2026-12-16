@@ -79,7 +79,7 @@ export function VoiceStudioPanel({
   }
 
   const fileRef = React.useRef<HTMLInputElement>(null);
-  const [voiceName, setVoiceName] = React.useState("emre-anlatim");
+  const [voiceName, setVoiceName] = React.useState("anlatim");
   const [uploading, setUploading] = React.useState(false);
   const uploadVoice = async (file: File) => {
     setUploading(true);

@@ -328,7 +328,7 @@ function writeBrief(slug: string, match: SportsMatch, news: NewsItem[], skeleton
     "## Görev",
     `1. Aşağıdaki veriye ve haberlere bakarak senaryoyu yaz: ${p.writerScript}`,
     "   - Biçim iskeletteki gibi: `# Başlık`, `## [S01] ...` sahneleri AYNI kodlarla (grafikler bu kodlara bağlı). Sahne silme/ekleme yapma.",
-    "   - Hiçbir `[YORUM...]` yeri kalmasın. 10-13 dakika (~1500-1900 kelime). Dil Türkçe, Emre'nin ağzından birinci tekil.",
+    "   - Hiçbir `[YORUM...]` yeri kalmasın. 10-13 dakika (~1500-1900 kelime). Dil Türkçe, kanal sahibinin ağzından birinci tekil.",
     "   - Oyuncu adlarını Türkçe doğru yaz (Barış Alper Yılmaz, Uğurcan Çakır ...).",
     "   - İLK 30 SN (rehber §3): 0-5 sn skor + en büyük olay tek cümle, 5-15 sn gerilim/soru, 15-30 sn vaat; selam/künye yok, abone çağrısı 30. sn sonrası.",
     `2. İsteğe bağlı ek veri: ${p.extras}  (JSON: { "verdict": "...", "manOfTheMatch": "...", "ratings": [{"name":"...","team":"home|away","rating":7.5,"comment":"..."}], "moments": [{"minute":"61","title":"...","text":"...","team":"away"}], "names": {"Baris Alper Yilmaz":"Barış Alper Yılmaz"} })`,
@@ -353,7 +353,7 @@ function writeBrief(slug: string, match: SportsMatch, news: NewsItem[], skeleton
 /** Grafiklerdeki marka = kanal kaydindaki ad (kanal yeniden adlandirilirsa kendiliginden degisir). */
 async function sportsChannelName(): Promise<string> {
   const store = await loadChannelStore().catch(() => null);
-  return store?.channels.find((c) => c.id === SPORTS_CHANNEL_ID)?.name ?? "Kırılma Anı";
+  return store?.channels.find((c) => c.id === SPORTS_CHANNEL_ID)?.name ?? "Spor";
 }
 
 export async function prepareMatch(input: { eventId: string; league: string; projectId?: string }): Promise<{
@@ -530,7 +530,7 @@ async function produceAndShorts(projectId: string, eventId: string | undefined):
     const auto = autoPublishEnabled(SPORTS_CHANNEL_ID);
     if (eventId) writeEntry({ ...readRegistry().events[eventId], stage: "done", note: auto ? "Video, kapak ve Shorts hazır; otomatik yayınlanıyor (gizli + planlı)" : "Video, kapak ve Shorts hazır; ana videoyu yükleyince Shorts linkiyle planlanır" });
     // Mac sonu sicakken: ~20 dk sonra yayin (Emre 24.10.2026 kanallari ajana birakti)
-    if (auto) await autoPublishSafe(projectId, { publishAt: soonPublishAt(20), label: "Kırılma Anı" });
+    if (auto) await autoPublishSafe(projectId, { publishAt: soonPublishAt(20), label: "Spor" });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     if (eventId) writeEntry({ ...readRegistry().events[eventId], stage: "failed", note: msg.slice(0, 300) });

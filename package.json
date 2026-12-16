@@ -2,7 +2,7 @@
   "name": "tufanbeyli-video-studyosu",
   "version": "1.0.0",
   "private": true,
-  "description": "Tufanbeyli Video Studyosu — Emre Tufanbeyli (The Sunrise Lands) icin yerel video studyosu: Google Flow, VoiceStudio, FFmpeg",
+  "description": "Tufanbeyli Video Studyosu: yerel video uretim paneli: Google Flow, VoiceStudio, FFmpeg",
   "scripts": {
     "dev": "next dev --turbopack -p 3333",
     "dev:webpack": "next dev -p 3333",

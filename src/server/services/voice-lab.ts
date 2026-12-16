@@ -169,7 +169,7 @@ const PROFILES_FILE = path.join(process.cwd(), "data", "ses-profilleri.json");
 /** Ilk acilista: Ingilizce = Midas'ta kullanilan Seed-VC ile duzeltilmis kayit (varsa). */
 const INITIAL: Partial<Record<VoiceLanguage, LanguageVoice>> = {
   en: {
-    voice: "emre-anlatim",
+    voice: "anlatim",
     settings: { language: "en", tempo: 0.85, cfgWeight: 0.3, exaggeration: 0.5, temperature: 0.7, seed: 12345, sentencePause: 0.5, scenePause: 1.2 },
     updatedAt: new Date(0).toISOString(),
   },

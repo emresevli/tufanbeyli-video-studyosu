@@ -936,7 +936,7 @@ const SECTIONS: GuideSection[] = [
         <Commands
           lines={[
             "powershell -ExecutionPolicy Bypass -File scripts\\paket-hazirla.ps1",
-            "    hafif paket → D:\\TufanbeyliPaket\\Tufanbeyli-Video-Studyosu-<tarih>.zip",
+            "    hafif paket → Belgeler\\TufanbeyliPaket\\Tufanbeyli-Video-Studyosu-<tarih>.zip",
             "    -Hedef E:\\Yedek        başka klasör / dosya adı",
             "    -Deneme                 zip yazmadan neyin gireceğini ve boyutu gösterir",
             "    -Tam                    + node_modules, .next, ses araçları (.venv + modeller) ~20 GB",

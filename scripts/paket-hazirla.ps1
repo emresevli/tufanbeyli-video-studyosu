@@ -16,7 +16,7 @@
   ve projects\ (yalnız -Tam -ProjelerDahil ile girer).
 
 .PARAMETER Hedef
-  Zip dosyasının yolu ya da klasörü. Varsayılan: D:\TufanbeyliPaket\Tufanbeyli-Video-Studyosu-<yyyyMMdd>.zip
+  Zip dosyasının yolu ya da klasörü. Varsayılan: Belgeler\TufanbeyliPaket\Tufanbeyli-Video-Studyosu-<yyyyMMdd>.zip
 
 .PARAMETER Tam
   node_modules, .next ve ses araçlarını (.venv + modeller) da ekler (~20 GB).
@@ -64,7 +64,7 @@ function Format-Size([double]$Bytes) {
 
 # ---------------- Hedef dosya ----------------
 $adKok = if ($Tam) { "Tufanbeyli-Video-Studyosu-TAM-$Tarih.zip" } else { "Tufanbeyli-Video-Studyosu-$Tarih.zip" }
-if (-not $Hedef) { $Hedef = Join-Path 'D:\TufanbeyliPaket' $adKok }
+if (-not $Hedef) { $Hedef = Join-Path (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'TufanbeyliPaket') $adKok }
 elseif (-not $Hedef.ToLower().EndsWith('.zip')) { $Hedef = Join-Path $Hedef $adKok }
 $Hedef = [System.IO.Path]::GetFullPath($Hedef)
 if ($Hedef.StartsWith($App + '\', [System.StringComparison]::OrdinalIgnoreCase)) {

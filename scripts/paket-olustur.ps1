@@ -260,6 +260,8 @@ foreach ($f in Get-ChildItem -LiteralPath $Hedef -Recurse -File -Force) {
   if ($yasakAd -contains $ad) { $bulgular.Add("Yasak dosya: $rel"); continue }
   if ($ad.EndsWith('.db') -or $ad.EndsWith('.sqlite') -or ($ad.EndsWith('.wav') -and $rel -like 'araclar-ekleri*')) { $bulgular.Add("Yasak dosya: $rel"); continue }
   if ($ikili -contains $f.Extension.ToLowerInvariant() -or $f.Length -gt 30MB) { continue }
+  # base64 ile gömülü WebAssembly (Prisma *.wasm-base64.js) metin değil ikilidir; rastgele harfler yanlış alarm verir
+  if ($ad -like '*.wasm-base64.*') { continue }
   $taranan++
   $t = [System.IO.File]::ReadAllText($f.FullName)
   if (-not $birlesik.IsMatch($t)) { continue }

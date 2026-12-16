@@ -523,9 +523,8 @@ export async function uploadYoutubeVideo(input: YoutubeUploadInput): Promise<{ v
       privacyStatus: publishAt ? "private" : input.privacy,
       ...(publishAt ? { publishAt: publishAt.toISOString() } : {}),
       selfDeclaredMadeForKids: false,
-      // Emre, 29.10.2026 aksam: "yapay zeka isaretlemesi yapma, sadece The Sunrise Lands kanalinda yap" →
-      // varsayilan yalniz Sunrise (kanal-4d05af25) ACIK, diger kanallar KAPALI; syntheticMedia acikca verilirse o gecerli.
-      containsSyntheticMedia: input.syntheticMedia ?? input.accountKey === "kanal-4d05af25",
+      // Yapay zeka isaretlemesi varsayilan kapali; syntheticMedia acikca verilirse o gecerli.
+      containsSyntheticMedia: input.syntheticMedia ?? false,
       embeddable: true,
     },
   };

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { prisma } from "@/server/db";
 import { notify } from "@/server/services/notifications";
@@ -6,10 +7,10 @@ import { notify } from "@/server/services/notifications";
 /**
  * Günlük yedek (24.10.2026, optimizasyon 8). Tek kopya duran değerli kayıtlar panel klasörünün DIŞINA, günlük klasöre kopyalanır;
  * son 14 gün tutulur. Veritabanı açıkken bozuk kopya olmasın diye SQLite `VACUUM INTO` ile alınır.
- * Hedef: TUFANBEYLI_YEDEK > D:\Tufanbeyli Yedek (aynı disk; ikinci disk/bulut için ortam değişkeni değiştirilir).
+ * Hedef: TUFANBEYLI_YEDEK > Belgeler\Tufanbeyli Yedek (ikinci disk/bulut için ortam değişkeni değiştirilir).
  */
 
-const KOK = () => process.env.TUFANBEYLI_YEDEK || "D:\\Tufanbeyli Yedek";
+const KOK = () => process.env.TUFANBEYLI_YEDEK || path.join(os.homedir(), "Documents", "Tufanbeyli Yedek");
 const SAKLA_GUN = 14;
 /** Panel kökünden göreli: dosyalar ve klasörler (klasörler tümüyle) */
 const KAYITLAR = [

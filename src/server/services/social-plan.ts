@@ -20,7 +20,7 @@ const planFile = () => process.env.TUFANBEYLI_SOSYAL_PLAN || path.join(process.c
 const oldInstagramFile = () => path.join(path.dirname(planFile()), "instagram-plani.json");
 const MAX_TRIES = 3;
 // Emre 28.10.2026: "TikTok'a bir şey yollama, TikTok onay verene kadar". data/tiktok-durdur.json varken TikTok planlanmaz ve gönderilmez.
-const TIKTOK_DURDU = "Emre 28.10: TikTok onay verene kadar gönderilmez (data/tiktok-durdur.json)";
+const TIKTOK_DURDU = "TikTok gönderimi durduruldu (data/tiktok-durdur.json)";
 const tiktokDurdu = () => fs.existsSync(path.join(path.dirname(planFile()), "tiktok-durdur.json"));
 // Emre 29.10.2026: kapanan Instagram hesapları. data/instagram-durdur.json {"kanallar":[...]} içindeki kanala Instagram planlanmaz/gönderilmez.
 const igDurdu = (kanal: string) => {

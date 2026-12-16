@@ -332,6 +332,7 @@ class SurecYoneticisi extends EventEmitter {
   bilesenBaglantilariniKur() {
     const py = this.bilesenler ? this.bilesenler.yollar().python : null;
     if (!py || !this.modeller) return;
+    this.sunucuDosyalariniGuncelle(py);
     try {
       fs.mkdirSync(this.sesKlasoru, { recursive: true });
       fs.mkdirSync(this.modeller.seedvcCheckpoints, { recursive: true });
@@ -339,6 +340,44 @@ class SurecYoneticisi extends EventEmitter {
       baglantiKur(this.modeller.seedvcCheckpoints, path.join(py.seedvc, "checkpoints"));
     } catch (err) {
       this.gunluk.not(`Bileşen bağlantıları kurulamadı: ${err.message || err}`);
+    }
+  }
+
+  /**
+   * Uygulamayla gelen sunucu dosyaları (resources\ses-araclari\<klasör>\tufanbeyli_*.py) bileşendekinden farklıysa üzerine yazılır:
+   * sunucu düzeltmeleri 1,6 GB'lık python bileşeni yeniden indirilmeden kullanıcıya ulaşır. Bileşenle gelen eski
+   * seed-vc\sunucu.log (geliştirme bilgisayarının kaydı) bir kez silinir.
+   */
+  sunucuDosyalariniGuncelle(py) {
+    const kaynakKok = process.resourcesPath ? path.join(process.resourcesPath, "ses-araclari") : null;
+    const hedefler = [
+      ["chatterbox-tts-ui", py.chatterbox],
+      ["seed-vc", py.seedvc],
+    ];
+    for (const [klasor, hedef] of hedefler) {
+      const kaynak = kaynakKok ? path.join(kaynakKok, klasor) : null;
+      if (!kaynak || !fs.existsSync(kaynak) || !fs.existsSync(hedef)) continue;
+      for (const ad of fs.readdirSync(kaynak)) {
+        if (!/^tufanbeyli_.*\.py$/.test(ad)) continue;
+        try {
+          const yeni = fs.readFileSync(path.join(kaynak, ad));
+          const hedefDosya = path.join(hedef, ad);
+          if (fs.existsSync(hedefDosya) && fs.readFileSync(hedefDosya).equals(yeni)) continue;
+          fs.writeFileSync(hedefDosya, yeni);
+          this.gunluk.not(`Ses sunucusu dosyası güncellendi: ${klasor}\\${ad}`);
+        } catch (err) {
+          this.gunluk.not(`Ses sunucusu dosyası güncellenemedi (${klasor}\\${ad}): ${err.message || err}`);
+        }
+      }
+    }
+    try {
+      const isaret = path.join(py.seedvc, ".eski-gunluk-silindi");
+      if (fs.existsSync(py.seedvc) && !fs.existsSync(isaret)) {
+        fs.rmSync(path.join(py.seedvc, "sunucu.log"), { force: true });
+        fs.writeFileSync(isaret, "1");
+      }
+    } catch {
+      /* önemli değil */
     }
   }
 

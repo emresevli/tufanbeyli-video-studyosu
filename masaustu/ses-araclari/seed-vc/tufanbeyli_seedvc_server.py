@@ -2,7 +2,7 @@
 Tufanbeyli Video Stüdyosu için Seed-VC v2 ses dönüştürme sunucusu (yalnız bu bilgisayar: 127.0.0.1:3902).
 
 Panel her cümleyi önce Chatterbox'ın kendi (anadili İngilizce) sesiyle okutur, sonra buraya gönderir;
-Seed-VC sesin rengini referans sese çevirir. Böylece ses Emre'nin sesi olur, aksan doğal kalır.
+Seed-VC sesin rengini referans sese çevirir. Böylece ses referanstaki kişinin sesi olur, aksan doğal kalır.
 
   GET  /health                  -> {"ok": true, "device": "cuda"}
   GET  /profiles                -> referans sesler (Chatterbox'ın sesler/ klasörü; id = dosya adı, uzantısız)

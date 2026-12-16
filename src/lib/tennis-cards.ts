@@ -88,7 +88,7 @@ export const tennisThumbnailSchema = z.object({
 export type TennisThumbnail = z.infer<typeof tennisThumbnailSchema>;
 
 export const tennisDeckSchema = z.object({
-  brand: z.string().max(40).default("Court Lore"),
+  brand: z.string().max(40).default("Tenis"),
   thumbnail: tennisThumbnailSchema.optional(),
   /** Ust seritte sag kunye (bos: kartin kendi bilgisi) */
   meta: z.string().max(80).optional(),
@@ -197,7 +197,7 @@ function shell(opts: TennisRenderOptions, acc: string, body: string, css = "", m
 :root{--w:${opts.width}px;--h:${opts.height}px;--s:${s};--acc:${acc};--gold:#C9A24B}
 ${BASE_CSS}
 ${css}</style></head><body><div class="stage ${vertical ? "v" : "h"}${opts.middle ? " mid" : ""}">${courtLines()}<div class="noise"></div>
-<div class="topbar"><span class="brand">${esc((opts.brand || "Court Lore").toUpperCase())}</span><span class="meta">${esc(right)}</span></div>
+<div class="topbar"><span class="brand">${esc((opts.brand || "Tenis").toUpperCase())}</span><span class="meta">${esc(right)}</span></div>
 <div class="content">${body}</div></div></body></html>`;
 }
 

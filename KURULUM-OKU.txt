@@ -1,4 +1,4 @@
-﻿Tufanbeyli Video Stüdyosu — Kurulum (Emre Tufanbeyli)
+﻿Tufanbeyli Video Stüdyosu — Kurulum
 =============================================
 
 Gereken: Windows 10/11 (64 bit), internet, ~25 GB boş disk, Google hesabı (Flow).

@@ -92,7 +92,7 @@ export default function ChannelsPage() {
             >
               <div className="min-w-[240px] flex-1">
                 <Label>Kanal adı</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="ör. The Sunrise Lands" />
+                <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="ör. Tarih Hikâyeleri" />
               </div>
               <Button type="submit" loading={creating}>
                 <Plus className="h-4 w-4" /> Ekle

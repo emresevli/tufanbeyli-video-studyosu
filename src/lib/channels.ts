@@ -22,7 +22,7 @@ export interface ChannelStore {
   assignments: Record<string, ChannelAssignment>;
 }
 
-export const DEFAULT_CHANNEL_NAME = "The Sunrise Lands";
+export const DEFAULT_CHANNEL_NAME = "Kanalım";
 
 export function emptyChannelStore(): ChannelStore {
   return { channels: [], assignments: {} };

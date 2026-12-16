@@ -6,7 +6,7 @@ if not defined PORT set "PORT=3333"
 set "NEXT_TELEMETRY_DISABLED=1"
 
 echo.
-echo  Tufanbeyli Video Studyosu baslatiliyor... (Emre Tufanbeyli - The Sunrise Lands)
+echo  Tufanbeyli Video Studyosu baslatiliyor...
 echo.
 
 where node >nul 2>nul
